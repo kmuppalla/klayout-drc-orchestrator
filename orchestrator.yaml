@@ -1,0 +1,30 @@
+# Settings read by orchestrator.py. Agents never see this file.
+limits:
+  max_retries: 8          # per loop; a loop also stops when the same error repeats
+  infra_retries: 1
+  token_cap: 500000       # per run; stop at the cap
+  klayout_timeout_s: 600
+  agent_timeout_s: 900
+
+claude:
+  cmd: claude
+  flags: [--output-format, json, --strict-mcp-config, --disable-slash-commands,
+          --permission-mode, acceptEdits]
+
+agents:
+  rule_writer:
+    model: claude-opus-5-5
+    tools: [Read, Write, Edit]
+    prompt: prompts/rule_writer.md
+    max_turns: 15
+  test_builder:
+    model: claude-sonnet-5-5
+    tools: [Read, Write, Edit]
+    prompt: prompts/test_builder.md
+    max_turns: 20
+    escalate_to: claude-opus-5-5   # used from the third try after two failures
+
+# How to call the --answer-key deck. Placeholders: {input} {top} {report}.
+# Each official deck names its variables differently; this is the sky130 KLayout deck.
+answer_key:
+  args: ["input={input}", "top_cell={top}", "report={report}", "feol=1", "beol=1"]

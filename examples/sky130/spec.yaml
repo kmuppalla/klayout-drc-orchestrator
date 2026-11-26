@@ -1,0 +1,25 @@
+spec: sky130_trial
+units: um
+layers:
+  poly: 66/20
+  met1: 68/20
+  areaid_ce: 81/2
+rules:
+  - id: poly.1a
+    layer: poly
+    check: width
+    min: 0.15
+    text: Minimum poly width is 0.15 um.
+  - id: poly.2
+    layer: poly
+    check: space
+    min: 0.21
+    text: Minimum poly to poly spacing is 0.21 um. Not checked inside areaid_ce.
+  - id: m1.2
+    layer: met1
+    check: space
+    min: 0.14
+    text: >
+      Minimum met1 spacing is 0.14 um. Applies only between edges not on
+      huge met1 (met1 wider than 3 um in both directions); huge met1
+      spacing is a separate rule (m1.3ab), not in this trial.
