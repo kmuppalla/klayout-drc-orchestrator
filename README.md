@@ -50,10 +50,12 @@ rules:
     layer: poly
     check: space          # width, space, ...
     min: 0.21
-    text: Minimum poly to poly spacing is 0.21 um. Not checked inside areaid_ce.
+    text: >
+      Minimum poly to poly spacing is 0.21 um. First remove all poly inside
+      areaid_ce; check spacing on the remaining poly only.
 ```
 
-The `text` field matters most. Both agents read it, so every exemption and condition must be stated there. Where the text leaves a case open, the agents mark it: the test builder starts the case description with `UNCLEAR:`, and the rule writer adds `# ASSUMPTION:` comments to the rule file. Make the text precise to remove those marks.
+The `text` field matters most. State the operation, not just the intent: "Not checked inside areaid_ce" was read three different ways across runs. Both agents read it, so every exemption and condition must be stated there. Where the text leaves a case open, the agents mark it: the test builder starts the case description with `UNCLEAR:`, and the rule writer adds `# ASSUMPTION:` comments to the rule file. Make the text precise to remove those marks.
 
 ## Output
 
@@ -83,7 +85,7 @@ Defaults: the rule writer uses Opus and the test builder uses Sonnet. The test b
 
 ## Cost
 
-From the sky130 example: 3 rules, 41 test cases, passed on the first try. It used about 81k tokens and cost about $0.27, in under 2 minutes (KLayout took 9 s of that). Tokens grow with the number of rules and fix rounds, not with layout size.
+From the sky130 example: 3 rules, 41 test cases, passed on the first try. It used about 81k tokens and cost about $0.27, in under 2 minutes (KLayout took 9 s of that). With 2 rules on the SRAM macro: 27 test cases, 55k tokens, $0.16, 112 s (KLayout 45 s). Tokens grow with the number of rules and fix rounds, not with layout size.
 
 ## Limits
 

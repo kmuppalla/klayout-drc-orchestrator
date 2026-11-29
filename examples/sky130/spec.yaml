@@ -14,12 +14,7 @@ rules:
     layer: poly
     check: space
     min: 0.21
-    text: Minimum poly to poly spacing is 0.21 um. Not checked inside areaid_ce.
-  - id: m1.2
-    layer: met1
-    check: space
-    min: 0.14
     text: >
-      Minimum met1 spacing is 0.14 um. Applies only between edges not on
-      huge met1 (met1 wider than 3 um in both directions); huge met1
-      spacing is a separate rule (m1.3ab), not in this trial.
+      Minimum poly to poly spacing is 0.21 um. First remove all poly inside
+      areaid_ce (poly NOT areaid_ce); check spacing on the remaining poly only.
+      Edges created where poly is cut by areaid_ce count as poly edges.
